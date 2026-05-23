@@ -1,0 +1,44 @@
+<div class="product-card" [class.product-card--out-of-stock]="isOutOfStock" (mouseenter)="isHovered = true"
+    (mouseleave)="isHovered = false">
+
+    <!-- Image -->
+    <a [routerLink]="['/products', product.slug]" class="product-card__image-wrap">
+        <img [src]="isHovered && product.images[1] ? product.images[1] : product.mainImage" [alt]="product.name"
+            class="product-card__image" loading="lazy" />
+
+        <!-- Badges -->
+        <div class="product-card__badges">
+            <span *ngIf="showBadge" class="product-card__badge product-card__badge--gold">
+                ★ Best Seller
+            </span>
+        </div>
+
+        <!-- Out of Stock Overlay -->
+        <div *ngIf="isOutOfStock" class="product-card__overlay">
+            <span>Out of Stock</span>
+        </div>
+
+        <!-- Quick Add (on hover) -->
+        <button *ngIf="!isOutOfStock" class="product-card__quick-add"
+            [class.product-card__quick-add--visible]="isHovered" [class.product-card__quick-add--adding]="isAdding"
+            (click)="onAddToCart($event)" [disabled]="isAdding">
+            {{ isAdding ? 'Added ✓' : 'Add to Cart' }}
+        </button>
+    </a>
+
+    <!-- Info -->
+    <div class="product-card__info">
+        <a [routerLink]="['/products', product.slug]" class="product-card__name">
+            {{ product.name }}
+        </a>
+
+        <div class="product-card__bottom">
+            <span class="product-card__price">
+                {{ product.price | currency:'EGP':'symbol':'1.0-0' }}
+            </span>
+
+            <!-- Stock Badge -->
+            <app-stock-badge [stock]="product.stock"></app-stock-badge>
+        </div>
+    </div>
+</div>

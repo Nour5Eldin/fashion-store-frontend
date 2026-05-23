@@ -1,0 +1,133 @@
+<div class="home-page">
+
+  <!-- ─── HERO SLIDER ──────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero__slides">
+      <div class="hero__slide" *ngFor="let slide of slides; let i = index"
+        [class.hero__slide--active]="currentSlide === i"
+        [style.backgroundImage]="'url(' + slide.image + ')'">
+        <div class="hero__slide-content">
+          <p class="hero__slide-label">{{ slide.label }}</p>
+          <h1 class="hero__slide-title">{{ slide.title }}</h1>
+          <p class="hero__slide-desc">{{ slide.description }}</p>
+          <a [routerLink]="slide.link" class="hero__slide-btn">{{ slide.cta }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="hero__dots">
+      <button *ngFor="let slide of slides; let i = index"
+        class="hero__dot" [class.hero__dot--active]="currentSlide === i"
+        (click)="goToSlide(i)" [attr.aria-label]="'Slide ' + (i+1)"></button>
+    </div>
+
+    <!-- Arrows -->
+    <button class="hero__arrow hero__arrow--prev" (click)="prevSlide()" aria-label="Previous">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+    </button>
+    <button class="hero__arrow hero__arrow--next" (click)="nextSlide()" aria-label="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ─── CATEGORY GRID ────────────────────────────────────────────────── -->
+  <section class="cat-grid">
+    <div class="cat-grid__item cat-grid__item--women"
+      (click)="navigateToCategory('women')">
+      <div class="cat-grid__overlay">
+        <span class="cat-grid__label">WOMEN</span>
+      </div>
+    </div>
+    <div class="cat-grid__item cat-grid__item--men"
+      (click)="navigateToCategory('men')">
+      <div class="cat-grid__overlay">
+        <span class="cat-grid__label">MEN</span>
+      </div>
+    </div>
+    <div class="cat-grid__item cat-grid__item--kids"
+      (click)="navigateToCategory('kids')">
+      <div class="cat-grid__overlay">
+        <span class="cat-grid__label">KIDS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CAMPAIGN BANNER ──────────────────────────────────────────────── -->
+  <section class="campaign">
+    <p class="campaign__tag">{{ campaignTag }}</p>
+    <h2 class="campaign__title">{{ campaignTitle }}</h2>
+    <p class="campaign__desc">
+      {{ campaignDescription }}
+    </p>
+    <a [routerLink]="campaignBtnLink" class="campaign__btn">{{ campaignBtnText }}</a>
+  </section>
+
+  <!-- ─── NEW ARRIVALS ─────────────────────────────────────────────────── -->
+  <section class="products-section">
+    <div class="products-section__header">
+      <h2 class="products-section__title">New Arrivals</h2>
+      <a routerLink="/products" [queryParams]="{sort:'newest'}" class="products-section__view-all">VIEW ALL</a>
+    </div>
+
+    <!-- Loading -->
+    <div class="products-section__grid" *ngIf="newArrivalsLoading">
+      <div class="product-card-skeleton" *ngFor="let i of [1,2,3,4]"></div>
+    </div>
+
+    <!-- Products -->
+    <div class="products-section__grid" *ngIf="!newArrivalsLoading">
+      <div class="product-card" *ngFor="let p of newArrivals"
+        (click)="goToProduct(p.slug)">
+        <div class="product-card__image-wrap">
+          <img [src]="p.mainImage || p.images[0]" [alt]="p.name" class="product-card__image" loading="lazy" />
+          <span class="product-card__badge product-card__badge--new">NEW</span>
+          <span class="product-card__badge product-card__badge--out" *ngIf="p.isOutOfStock">OUT OF STOCK</span>
+        </div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">{{ p.name }}</h3>
+          <p class="product-card__price">EGP {{ p.price | number }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BEST SELLERS ─────────────────────────────────────────────────── -->
+  <section class="products-section products-section--dark">
+    <div class="products-section__header">
+      <h2 class="products-section__title">Best Sellers</h2>
+      <a routerLink="/products" [queryParams]="{sort:'best_sellers'}" class="products-section__view-all">VIEW ALL</a>
+    </div>
+
+    <div class="products-section__grid" *ngIf="!bestSellersLoading">
+      <div class="product-card" *ngFor="let p of bestSellers"
+        (click)="goToProduct(p.slug)">
+        <div class="product-card__image-wrap">
+          <img [src]="p.mainImage || p.images[0]" [alt]="p.name" class="product-card__image" loading="lazy" />
+        </div>
+        <div class="product-card__info">
+          <h3 class="product-card__name">{{ p.name }}</h3>
+          <p class="product-card__price">EGP {{ p.price | number }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ─────────────────────────────────────────────────── -->
+  <section class="testimonials" *ngIf="testimonials.length > 0">
+    <h2 class="testimonials__title">What Our Customers Say</h2>
+    <div class="testimonials__grid">
+      <div class="testimonial-card" *ngFor="let t of testimonials">
+        <div class="testimonial-card__stars">
+          <span *ngFor="let s of getStars(t.stars)">★</span>
+        </div>
+        <p class="testimonial-card__comment">"{{ t.comment }}"</p>
+      </div>
+    </div>
+  </section>
+
+</div>

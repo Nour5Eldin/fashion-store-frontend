@@ -1,0 +1,362 @@
+<header class="header" [class.header--scrolled]="isScrolled">
+    <div class="header__container">
+
+        <!-- Logo -->
+        <a routerLink="/" class="header__logo">
+            <span class="header__logo-text">AURA</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="header__nav">
+
+            <!-- NEW IN -->
+            <div class="header__nav-item">
+                <a class="header__nav-link" [routerLink]="['/products']" [queryParams]="{ sortBy: 'newest' }"
+                    routerLinkActive="active">
+                    NEW IN
+                </a>
+            </div>
+
+            <!-- ═══ MEN ════════════════════════════════════════════════════ -->
+            <div class="header__nav-item" (mouseenter)="openMegaMenu('men')" (mouseleave)="closeMegaMenu()">
+
+                <a class="header__nav-link" [routerLink]="['/products']" [class.active]="activeMegaMenu === 'men'" routerLinkActive="active">
+                    MEN <span class="header__nav-chevron">▾</span>
+                </a>
+
+                <!-- MEN Mega Menu -->
+                <div class="mega-menu" *ngIf="activeMegaMenu === 'men'">
+                    <div class="mega-menu__grid">
+                        <!-- Col 1: FEATURED -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">FEATURED</h4>
+                            <ul class="mega-menu__list">
+                                <li>
+                                    <a (click)="navigateTo(undefined, undefined, 'newest')">
+                                        New In
+                                    </a>
+                                </li>
+                                <li>
+                                    <a (click)="navigateTo(undefined, undefined, 'best_sellers')">
+                                        Best Sellers
+                                    </a>
+                                </li>
+                                <li class="mega-menu__spacer"></li>
+                                <li>
+                                    <a class="mega-menu__sale-link"
+                                        (click)="navigateTo(undefined, undefined, 'price_asc')">
+                                        Sale & Offers
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 2: TOPS (Men's) -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">TOPS</h4>
+                            <ul class="mega-menu__list">
+                                <li *ngFor="let item of menMenu.tops">
+                                    <a (click)="navigateTo(item.catId, item.subId)">
+                                        {{ item.label }}
+                                    </a>
+                                </li>
+                                <li *ngIf="menMenu.tops.length === 0" class="mega-menu__empty">
+                                    Loading...
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 3: BOTTOMS (Men's) -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">BOTTOMS</h4>
+                            <ul class="mega-menu__list">
+                                <li *ngFor="let item of menMenu.bottoms">
+                                    <a (click)="navigateTo(item.catId, item.subId)">
+                                        {{ item.label }}
+                                    </a>
+                                </li>
+                                <li *ngIf="menMenu.bottoms.length === 0" class="mega-menu__empty">
+                                    Loading...
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 4: SUITS & ACCS (Men's) -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">SUITS & ACCS</h4>
+                            <ul class="mega-menu__list">
+                                <li *ngFor="let item of menMenu.formal">
+                                    <a (click)="navigateTo(item.catId, item.subId)">
+                                        {{ item.label }}
+                                    </a>
+                                </li>
+                                <li *ngIf="menMenu.formal.length === 0" class="mega-menu__empty">
+                                    Loading...
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ WOMEN ══════════════════════════════════════════════════ -->
+            <div class="header__nav-item" (mouseenter)="openMegaMenu('women')" (mouseleave)="closeMegaMenu()">
+
+                <a class="header__nav-link" [routerLink]="['/products']" [class.active]="activeMegaMenu === 'women'" routerLinkActive="active">
+                    WOMEN <span class="header__nav-chevron">▾</span>
+                </a>
+
+                <!-- WOMEN Mega Menu -->
+                <div class="mega-menu" *ngIf="activeMegaMenu === 'women'">
+                    <div class="mega-menu__grid">
+
+                        <!-- Col 1: FEATURED -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">FEATURED</h4>
+                            <ul class="mega-menu__list">
+                                <li>
+                                    <a (click)="navigateTo(undefined, undefined, 'newest')">
+                                        New In
+                                    </a>
+                                </li>
+                                <li>
+                                    <a (click)="navigateTo(undefined, undefined, 'best_sellers')">
+                                        Best Sellers
+                                    </a>
+                                </li>
+                                <li class="mega-menu__spacer"></li>
+                                <li>
+                                    <a class="mega-menu__sale-link"
+                                        (click)="navigateTo(undefined, undefined, 'price_asc')">
+                                        Sale & Offers
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 2: TOPS (Women's) -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">TOPS</h4>
+                            <ul class="mega-menu__list">
+                                <li *ngFor="let item of womenMenu.tops">
+                                    <a (click)="navigateTo(item.catId, item.subId)">
+                                        {{ item.label }}
+                                    </a>
+                                </li>
+                                <li *ngIf="womenMenu.tops.length === 0" class="mega-menu__empty">
+                                    Loading...
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 3: BOTTOMS (Women's) -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">BOTTOMS</h4>
+                            <ul class="mega-menu__list">
+                                <li *ngFor="let item of womenMenu.bottoms">
+                                    <a (click)="navigateTo(item.catId, item.subId)">
+                                        {{ item.label }}
+                                    </a>
+                                </li>
+                                <li *ngIf="womenMenu.bottoms.length === 0" class="mega-menu__empty">
+                                    Loading...
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Col 4: DRESSES & ACCS (Women's) -->
+                        <div class="mega-menu__col">
+                            <h4 class="mega-menu__col-title">DRESSES & ACCS</h4>
+                            <ul class="mega-menu__list">
+                                <li *ngFor="let item of womenMenu.formal">
+                                    <a (click)="navigateTo(item.catId, item.subId)">
+                                        {{ item.label }}
+                                    </a>
+                                </li>
+                                <li *ngIf="womenMenu.formal.length === 0" class="mega-menu__empty">
+                                    Loading...
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SALES -->
+            <div class="header__nav-item">
+                <a class="header__nav-link header__nav-link--sale" [routerLink]="['/products']"
+                    [queryParams]="{ sortBy: 'price_asc' }">
+                    SALES
+                </a>
+            </div>
+
+        </nav>
+
+        <!-- Actions -->
+        <div class="header__actions">
+            <!-- نفس أكواد الأيقونات والبحث وباقي الـ Header زي ما هي -->
+            <button class="header__icon-btn" (click)="isSearchOpen = !isSearchOpen">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                </svg>
+            </button>
+
+            <a routerLink="/cart" class="header__icon-btn header__cart-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span class="header__cart-badge" *ngIf="(cartCount$ | async) as count">
+                    {{ count > 9 ? '9+' : count }}
+                </span>
+            </a>
+
+            <div class="header__account" *ngIf="isLoggedIn$ | async">
+                <button class="header__avatar-btn" (click)="toggleAccountMenu()">
+                    <img *ngIf="(user$ | async)?.avatar as avatar" [src]="avatar" [alt]="(user$ | async)?.name"
+                        class="header__avatar-img" />
+                    <span *ngIf="!(user$ | async)?.avatar" class="header__avatar-initials">
+                        {{ (user$ | async)?.name | slice:0:1 | uppercase }}
+                    </span>
+                </button>
+
+                <div class="header__account-dropdown" *ngIf="isAccountMenuOpen">
+                    <div class="header__account-info">
+                        <p class="header__account-name">{{ (user$ | async)?.name }}</p>
+                        <p class="header__account-email">{{ (user$ | async)?.mobile }}</p>
+                    </div>
+                    <div class="header__account-divider"></div>
+                    <a routerLink="/account/profile" class="header__account-item" (click)="closeMenus()">My Profile</a>
+                    <a routerLink="/account/orders" class="header__account-item" (click)="closeMenus()">My Orders</a>
+                    <a routerLink="/account/addresses" class="header__account-item" (click)="closeMenus()">Addresses</a>
+                    <a *ngIf="isAdmin$ | async" routerLink="/admin"
+                        class="header__account-item header__account-item--admin" (click)="closeMenus()">Admin Panel</a>
+                    <div class="header__account-divider"></div>
+                    <button class="header__account-item header__account-item--logout"
+                        (click)="onLogout()">Logout</button>
+                </div>
+            </div>
+
+            <a *ngIf="!(isLoggedIn$ | async)" routerLink="/auth/login" class="header__login-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px"
+                    fill="currentColor">
+                    <path
+                        d="M234-276q51-39 114-61.5T480-360q69 0 132 22.5T726-276q35-41 54.5-93T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 59 19.5 111t54.5 93Zm146.5-204.5Q340-521 340-580t40.5-99.5Q421-720 480-720t99.5 40.5Q620-639 620-580t-40.5 99.5Q539-440 480-440t-99.5-40.5ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" />
+                </svg>
+            </a>
+
+            <button class="header__hamburger" (click)="toggleMobileMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    fill="currentColor">
+                    <path d="M144-264v-72h672v72H144Zm0-180v-72h672v72H144Zm0-180v-72h672v72H144Z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="header__mobile-menu" [class.header__mobile-menu--open]="isMobileMenuOpen">
+        <div class="header__mobile-overlay" (click)="closeMenus()"></div>
+        <div class="header__mobile-drawer">
+
+            <div class="header__mobile-user" *ngIf="isLoggedIn$ | async">
+                <span class="header__mobile-user-name">{{ (user$ | async)?.name }}</span>
+            </div>
+            <div class="header__mobile-guest" *ngIf="!(isLoggedIn$ | async)">
+                <a routerLink="/auth/login" (click)="closeMenus()" class="header__mobile-btn">Login</a>
+                <a routerLink="/auth/register" (click)="closeMenus()"
+                    class="header__mobile-btn header__mobile-btn--outline">Register</a>
+            </div>
+
+            <div class="header__mobile-divider"></div>
+
+            <a [routerLink]="['/products']" [queryParams]="{ sortBy: 'newest' }" (click)="closeMenus()"
+                class="header__mobile-link">NEW IN</a>
+
+            <!-- MEN Accordion -->
+            <div class="header__mobile-accordion">
+                <div class="header__mobile-accordion-header"
+                    (click)="activeMegaMenu = activeMegaMenu === 'men' ? null : 'men'">
+                    MEN
+                    <span class="header__mobile-accordion-chevron" [class.open]="activeMegaMenu === 'men'">▾</span>
+                </div>
+                <div class="header__mobile-accordion-body" *ngIf="activeMegaMenu === 'men'">
+
+                    <span class="header__mobile-sub-group">TOPS</span>
+                    <a *ngFor="let item of menMenu.tops" [routerLink]="['/products']"
+                        [queryParams]="{ categoryId: item.catId, subCategoryId: item.subId }" (click)="closeMenus()"
+                        class="header__mobile-sub-link">
+                        {{ item.label }}
+                    </a>
+
+                    <span class="header__mobile-sub-group">BOTTOMS</span>
+                    <a *ngFor="let item of menMenu.bottoms" [routerLink]="['/products']"
+                        [queryParams]="{ categoryId: item.catId, subCategoryId: item.subId }" (click)="closeMenus()"
+                        class="header__mobile-sub-link">
+                        {{ item.label }}
+                    </a>
+
+                    <span class="header__mobile-sub-group">SUITS & ACCS</span>
+                    <a *ngFor="let item of menMenu.formal" [routerLink]="['/products']"
+                        [queryParams]="{ categoryId: item.catId, subCategoryId: item.subId }" (click)="closeMenus()"
+                        class="header__mobile-sub-link">
+                        {{ item.label }}
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- WOMEN Accordion -->
+            <div class="header__mobile-accordion">
+                <div class="header__mobile-accordion-header"
+                    (click)="activeMegaMenu = activeMegaMenu === 'women' ? null : 'women'">
+                    WOMEN
+                    <span class="header__mobile-accordion-chevron" [class.open]="activeMegaMenu === 'women'">▾</span>
+                </div>
+                <div class="header__mobile-accordion-body" *ngIf="activeMegaMenu === 'women'">
+
+                    <span class="header__mobile-sub-group">TOPS</span>
+                    <a *ngFor="let item of womenMenu.tops" [routerLink]="['/products']"
+                        [queryParams]="{ categoryId: item.catId, subCategoryId: item.subId }" (click)="closeMenus()"
+                        class="header__mobile-sub-link">
+                        {{ item.label }}
+                    </a>
+
+                    <span class="header__mobile-sub-group">BOTTOMS</span>
+                    <a *ngFor="let item of womenMenu.bottoms" [routerLink]="['/products']"
+                        [queryParams]="{ categoryId: item.catId, subCategoryId: item.subId }" (click)="closeMenus()"
+                        class="header__mobile-sub-link">
+                        {{ item.label }}
+                    </a>
+
+                    <span class="header__mobile-sub-group">DRESSES & ACCS</span>
+                    <a *ngFor="let item of womenMenu.formal" [routerLink]="['/products']"
+                        [queryParams]="{ categoryId: item.catId, subCategoryId: item.subId }" (click)="closeMenus()"
+                        class="header__mobile-sub-link">
+                        {{ item.label }}
+                    </a>
+
+                </div>
+            </div>
+
+            <a [routerLink]="['/products']" [queryParams]="{ sortBy: 'price_asc' }" (click)="closeMenus()"
+                class="header__mobile-link header__mobile-link--sale">SALES</a>
+
+            <div class="header__mobile-divider" *ngIf="isLoggedIn$ | async"></div>
+
+            <ng-container *ngIf="isLoggedIn$ | async">
+                <a routerLink="/account/profile" (click)="closeMenus()" class="header__mobile-link">Profile</a>
+                <a routerLink="/account/orders" (click)="closeMenus()" class="header__mobile-link">Orders</a>
+                <a routerLink="/account/addresses" (click)="closeMenus()" class="header__mobile-link">Addresses</a>
+                <a *ngIf="isAdmin$ | async" routerLink="/admin" (click)="closeMenus()" class="header__mobile-link">Admin
+                    Panel</a>
+                <button (click)="onLogout()" class="header__mobile-logout">Logout</button>
+            </ng-container>
+
+        </div>
+    </div>
+</header>

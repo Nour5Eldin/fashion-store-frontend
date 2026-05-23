@@ -1,1 +1,394 @@
-/* You can add global styles to this file, and also import other style files */
+// ─────────────────────────────────────────────────────────
+//  Angular Material
+// ─────────────────────────────────────────────────────────
+@use '@angular/material' as mat;
+
+// ─────────────────────────────────────────────────────────
+//  Tailwind
+// ─────────────────────────────────────────────────────────
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+// ─────────────────────────────────────────────────────────
+//  Design Tokens — من DESIGN.md (Stitch)
+//  متاحة كـ CSS variables في كل المشروع
+// ─────────────────────────────────────────────────────────
+:root {
+  // ── Colors ──────────────────────────────────────────
+  --color-primary: #00236f;
+  --color-primary-container: #1e3a8a;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #90a8ff;
+  --color-inverse-primary: #b6c4ff;
+
+  --color-secondary: #755b00;
+  --color-secondary-container: #fed977;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #785d00;
+
+  --color-tertiary: #4b1c00;
+  --color-tertiary-container: #6e2c00;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #f39461;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #faf8ff;
+  --color-surface-dim: #dad9e1;
+  --color-surface-bright: #faf8ff;
+  --color-surface-low: #f4f3fa;
+  --color-surface-container: #eeedf4;
+  --color-surface-high: #e9e7ef;
+  --color-surface-highest: #e3e1e9;
+  --color-surface-lowest: #ffffff;
+  --color-surface-variant: #e3e1e9;
+
+  --color-on-surface: #1a1b21;
+  --color-on-surface-variant: #444651;
+  --color-inverse-surface: #2f3036;
+  --color-inverse-on-surface: #f1f0f7;
+
+  --color-outline: #757682;
+  --color-outline-variant: #c5c5d3;
+  --color-surface-tint: #4059aa;
+
+  --color-background: #faf8ff;
+  --color-on-background: #1a1b21;
+
+  // ── Spacing (8px base unit) ──────────────────────────
+  --space-xs: 4px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+  --space-gutter: 24px;
+  --space-margin: 32px;
+
+  // ── Border Radius ────────────────────────────────────
+  --radius-sm: 0.125rem; // 2px  — subtle
+  --radius-md: 0.375rem; // 6px  — buttons, inputs
+  --radius-lg: 0.5rem; // 8px  — cards, images
+  --radius-xl: 0.75rem; // 12px — product cards
+  --radius-full: 9999px; // chips, tags
+
+  // ── Typography ───────────────────────────────────────
+  --font-family: 'Inter', sans-serif;
+
+  --text-display-lg-size: 64px;
+  --text-display-lg-weight: 600;
+  --text-display-lg-leading: 1.1;
+  --text-display-lg-tracking: -0.02em;
+
+  --text-headline-xl-size: 40px;
+  --text-headline-xl-weight: 600;
+  --text-headline-xl-leading: 1.2;
+  --text-headline-xl-tracking: -0.01em;
+
+  --text-headline-md-size: 24px;
+  --text-headline-md-weight: 500;
+  --text-headline-md-leading: 1.7;
+
+  --text-body-lg-size: 18px;
+  --text-body-lg-weight: 400;
+  --text-body-lg-leading: 1.7;
+
+  --text-body-md-size: 16px;
+  --text-body-md-weight: 400;
+  --text-body-md-leading: 1.7;
+
+  --text-label-md-size: 14px;
+  --text-label-md-weight: 600;
+  --text-label-md-leading: 1.2;
+  --text-label-md-tracking: 0.05em;
+
+  --text-label-sm-size: 12px;
+  --text-label-sm-weight: 500;
+  --text-label-sm-leading: 1.2;
+  --text-label-sm-tracking: 0.02em;
+}
+
+// ─────────────────────────────────────────────────────────
+//  Angular Material Theme — مربوط بالـ design tokens
+// ─────────────────────────────────────────────────────────
+html {
+  height: 100%;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$blue-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: 'Inter',
+      density: 0,
+    )
+  );
+
+  // Override Material variables بالـ design tokens
+  --mat-sys-primary: var(--color-primary);
+  --mat-sys-on-primary: var(--color-on-primary);
+  --mat-sys-primary-container: var(--color-primary-container);
+  --mat-sys-secondary: var(--color-secondary);
+  --mat-sys-tertiary: var(--color-tertiary);
+  --mat-sys-error: var(--color-error);
+  --mat-sys-surface: var(--color-surface);
+  --mat-sys-on-surface: var(--color-on-surface);
+  --mat-sys-outline: var(--color-outline);
+  --mat-sys-background: var(--color-background);
+  --mat-sys-on-background: var(--color-on-background);
+}
+
+// ─────────────────────────────────────────────────────────
+//  Base / Reset
+// ─────────────────────────────────────────────────────────
+body {
+  color-scheme: light;
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-family);
+  font-size: var(--text-body-md-size);
+  font-weight: var(--text-body-md-weight);
+  line-height: var(--text-body-md-leading);
+  margin: 0;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+// ─────────────────────────────────────────────────────────
+//  Typography Utility Classes
+//  استخدمها في أي component: class="text-headline-xl"
+// ─────────────────────────────────────────────────────────
+.text-display-lg {
+  font-size: var(--text-display-lg-size);
+  font-weight: var(--text-display-lg-weight);
+  line-height: var(--text-display-lg-leading);
+  letter-spacing: var(--text-display-lg-tracking);
+}
+
+.text-headline-xl {
+  font-size: var(--text-headline-xl-size);
+  font-weight: var(--text-headline-xl-weight);
+  line-height: var(--text-headline-xl-leading);
+  letter-spacing: var(--text-headline-xl-tracking);
+}
+
+.text-headline-md {
+  font-size: var(--text-headline-md-size);
+  font-weight: var(--text-headline-md-weight);
+  line-height: var(--text-headline-md-leading);
+}
+
+.text-body-lg {
+  font-size: var(--text-body-lg-size);
+  font-weight: var(--text-body-lg-weight);
+  line-height: var(--text-body-lg-leading);
+}
+
+.text-body-md {
+  font-size: var(--text-body-md-size);
+  font-weight: var(--text-body-md-weight);
+  line-height: var(--text-body-md-leading);
+}
+
+.text-label-md {
+  font-size: var(--text-label-md-size);
+  font-weight: var(--text-label-md-weight);
+  line-height: var(--text-label-md-leading);
+  letter-spacing: var(--text-label-md-tracking);
+  text-transform: uppercase;
+}
+
+.text-label-sm {
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  line-height: var(--text-label-sm-leading);
+  letter-spacing: var(--text-label-sm-tracking);
+}
+
+// ─────────────────────────────────────────────────────────
+//  Component Styles — من DESIGN.md
+// ─────────────────────────────────────────────────────────
+
+// Buttons
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  font-family: var(--font-family);
+  font-size: var(--text-label-md-size);
+  font-weight: var(--text-label-md-weight);
+  letter-spacing: var(--text-label-md-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  width: 100%;
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-container);
+  }
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-on-surface);
+  border-radius: var(--radius-md);
+  padding: 11px 24px;
+  font-family: var(--font-family);
+  font-size: var(--text-label-md-size);
+  font-weight: var(--text-label-md-weight);
+  letter-spacing: var(--text-label-md-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-surface-container);
+  }
+}
+
+// Product Card
+.product-card {
+  background-color: var(--color-surface-low);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  .product-card__image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  .product-card__body {
+    padding: var(--space-md);
+  }
+
+  .product-card__name {
+    font-size: var(--text-body-md-size);
+    font-weight: 500;
+    color: var(--color-on-surface);
+    margin: 0 0 4px;
+  }
+
+  .product-card__price {
+    font-size: var(--text-body-lg-size);
+    font-weight: 600;
+    color: var(--color-on-surface);
+  }
+}
+
+// Input Fields
+.input-field {
+  width: 100%;
+  border: 1px solid var(--color-on-surface);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-family);
+  font-size: var(--text-body-md-size);
+  color: var(--color-on-surface);
+  background: var(--color-surface-lowest);
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--color-outline);
+  }
+
+  &:focus {
+    border-width: 2px;
+    border-color: var(--color-primary);
+  }
+}
+
+// Chips / Filter Tags
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  letter-spacing: var(--text-label-sm-tracking);
+  cursor: pointer;
+  border: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-low);
+  color: var(--color-on-surface-variant);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &.chip--active,
+  &:hover {
+    background: var(--color-on-surface);
+    color: var(--color-surface-lowest);
+    border-color: var(--color-on-surface);
+  }
+}
+
+// Stock Badge
+.stock-badge {
+  font-size: var(--text-label-sm-size);
+  font-weight: var(--text-label-sm-weight);
+  letter-spacing: var(--text-label-sm-tracking);
+
+  &--low {
+    color: var(--color-error);
+  }
+  &--out {
+    color: var(--color-outline);
+  }
+}
+
+// Section spacing
+.section {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.section--md {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+// Container
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-margin);
+}

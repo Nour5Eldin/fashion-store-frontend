@@ -1,0 +1,405 @@
+.catalog-page {
+  min-height: 100vh;
+  background: #faf8ff;
+
+  // ─── Banner ─────────────────────────────────────────────────────────
+  &__banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 280px;
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__banner-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 48px 48px 40px;
+  }
+
+  &__banner-title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #1a1b21;
+    margin: 0 0 16px;
+  }
+
+  &__banner-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #444651;
+    margin: 0;
+    max-width: 400px;
+  }
+
+  &__banner-image {
+    background: #eeedf4 center/cover no-repeat;
+    @media (max-width: 768px) {
+      height: 200px;
+    }
+  }
+
+  // ─── Breadcrumb ─────────────────────────────────────────────────────
+  &__breadcrumb {
+    padding: 14px 40px;
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #757682;
+    border-bottom: 0.5px solid #e9e7ef;
+
+    a {
+      color: #757682;
+      text-decoration: none;
+      &:hover {
+        color: #1a1b21;
+      }
+    }
+  }
+
+  // ─── Filter Bar ─────────────────────────────────────────────────────
+  &__filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 40px;
+    border-bottom: 1px solid #f1f0f5;
+    background: #fff;
+    flex-wrap: wrap;
+  }
+
+  &__filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: #111111;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+    &:hover {
+      background: #2a2b33;
+      transform: translateY(-1px);
+    }
+  }
+
+  &__chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+    align-items: center;
+  }
+
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  &__sort-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #757682;
+    white-space: nowrap;
+  }
+
+  &__sort-select {
+    border: none;
+    background: transparent;
+    padding: 4px 20px 4px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #111111;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='%23111' stroke-width='2.5' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: 10px;
+  }
+
+  // ─── Body ────────────────────────────────────────────────────────────
+  &__body {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      padding: 0 20px 80px;
+    }
+  }
+
+  // ─── Sidebar ─────────────────────────────────────────────────────────
+  &__sidebar {
+    padding: 32px 24px 32px 0;
+    position: sticky;
+    top: 120px;
+
+    @media (max-width: 900px) {
+      display: none;
+      &--open {
+        display: block;
+      }
+    }
+  }
+
+  // ─── Products ────────────────────────────────────────────────────────
+  &__products {
+    padding: 32px 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+
+    @media (max-width: 1200px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 20px;
+    text-align: center;
+    color: #757682;
+
+    p {
+      margin: 16px 0;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+
+  &__count {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #757682;
+  }
+
+  // ─── Pagination ───────────────────────────────────────────────────────
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 48px;
+  }
+
+  &__page-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #c5c5d3;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+    color: #1a1b21;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &:hover:not(:disabled) {
+      border-color: #1e3a8a;
+      color: #1e3a8a;
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &--active {
+      background: #1e3a8a;
+      color: #fff;
+      border-color: #1e3a8a;
+    }
+  }
+}
+
+// ─── Filter Groups ──────────────────────────────────────────────────────────
+.filter-group {
+  margin-bottom: 28px;
+  padding-bottom: 28px;
+  border-bottom: 0.5px solid #e9e7ef;
+
+  &__title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #1a1b21;
+    margin: 0 0 14px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #444651;
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      accent-color: #1e3a8a;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #c5c5d3;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1a1b21;
+    outline: none;
+    &:focus {
+      border-color: #1e3a8a;
+    }
+  }
+
+  &__price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #757682;
+  }
+
+  &__price-input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #c5c5d3;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+    &:focus {
+      border-color: #1e3a8a;
+    }
+  }
+
+  &__apply-btn {
+    width: 100%;
+    padding: 12px;
+    background: #1a1b21;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    margin-top: 8px;
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+}
+
+// ─── Filter Chips ────────────────────────────────────────────────────────────
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f1f0f5;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 500;
+  color: #444651;
+  letter-spacing: 0.02em;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #e3e2e8;
+    color: #111111;
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #888899;
+    padding: 0;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s;
+    &:hover {
+      color: #111111;
+    }
+  }
+
+  &--clear {
+    background: none;
+    color: #757682;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border: none;
+    padding: 6px 12px;
+    &:hover {
+      color: #111111;
+      text-decoration: underline;
+      background: none;
+    }
+  }
+}
+
+
+.product-card-skeleton {
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #eeedf4 25%, #e3e1e9 50%, #eeedf4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

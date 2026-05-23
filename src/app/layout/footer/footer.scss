@@ -1,0 +1,141 @@
+.footer {
+  background: #1a1a1a;
+  color: #fff;
+  margin-top: auto;
+
+  &__container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 64px 24px 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  // ─── Brand ────────────────────────────────────────────────────────────────
+  &__logo {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  &__tagline {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #9ca3af;
+    margin-bottom: 24px;
+    max-width: 300px;
+  }
+
+  // ─── Social ───────────────────────────────────────────────────────────────
+  &__social {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    transition: all 0.15s;
+
+    &:hover {
+      background: #c9a84c;
+      color: #fff;
+    }
+  }
+
+  // ─── Links ────────────────────────────────────────────────────────────────
+  &__links-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  &__links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__link {
+    font-size: 14px;
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.15s;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  // ─── Contact ──────────────────────────────────────────────────────────────
+  &__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 12px;
+  }
+
+  // ─── Bottom ───────────────────────────────────────────────────────────────
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    margin-top: 48px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+  }
+
+  &__copyright {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  &__bottom-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  &__bottom-link {
+    font-size: 13px;
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.15s;
+
+    &:hover {
+      color: #9ca3af;
+    }
+  }
+}

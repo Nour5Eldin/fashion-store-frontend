@@ -1,0 +1,105 @@
+<div class="detail">
+    <div class="container">
+
+        <!-- Skeleton -->
+        <div *ngIf="loading" class="detail__skeleton">
+            <app-skeleton-loader type="product-card" height="500px"></app-skeleton-loader>
+            <div style="display:flex; flex-direction:column; gap:16px; padding:24px 0">
+                <app-skeleton-loader height="32px" width="60%"></app-skeleton-loader>
+                <app-skeleton-loader height="24px" width="30%"></app-skeleton-loader>
+                <app-skeleton-loader height="100px"></app-skeleton-loader>
+                <app-skeleton-loader height="48px" width="200px"></app-skeleton-loader>
+            </div>
+        </div>
+
+        <!-- Product -->
+        <div *ngIf="!loading && product" class="detail__content">
+
+            <!-- Images -->
+            <div class="detail__images">
+                <!-- Thumbnails -->
+                <div class="detail__thumbs">
+                    <button *ngFor="let img of product.images; let i = index" class="detail__thumb"
+                        [class.detail__thumb--active]="i === selectedImage" (click)="selectImage(i)">
+                        <img [src]="img" [alt]="product.name + ' ' + (i + 1)" />
+                    </button>
+                </div>
+
+                <!-- Main Image -->
+                <div class="detail__main-img">
+                    <img [src]="product.images[selectedImage] || product.mainImage" [alt]="product.name" />
+                    <div *ngIf="isOutOfStock" class="detail__out-overlay">
+                        Out of Stock
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info -->
+            <div class="detail__info">
+
+                <!-- Breadcrumb -->
+                <div class="detail__breadcrumb">
+                    <a routerLink="/">Home</a>
+                    <span>›</span>
+                    <a routerLink="/products">Products</a>
+                    <span>›</span>
+                    <span>{{ product.name }}</span>
+                </div>
+
+                <!-- Title & Price -->
+                <h1 class="detail__name">{{ product.name }}</h1>
+
+                <div class="detail__price-row">
+                    <span class="detail__price">
+                        EGP {{ product.price | number }}
+                    </span>
+                    <app-stock-badge [stock]="product.stock"></app-stock-badge>
+                </div>
+
+                <!-- Description -->
+                <p class="detail__description">{{ product.description }}</p>
+
+                <div class="detail__divider"></div>
+
+                <!-- Low Stock Warning -->
+                <div *ngIf="isLowStock" class="detail__low-stock">
+                    ⚠️ Only {{ product.stock }} items left — order soon!
+                </div>
+
+                <!-- Quantity -->
+                <div *ngIf="!isOutOfStock" class="detail__qty">
+                    <span class="detail__qty-label">Quantity:</span>
+                    <div class="detail__qty-control">
+                        <button class="detail__qty-btn" (click)="decreaseQty()" [disabled]="quantity <= 1">−</button>
+                        <span class="detail__qty-value">{{ quantity }}</span>
+                        <button class="detail__qty-btn" (click)="increaseQty()"
+                            [disabled]="quantity >= product.stock">+</button>
+                    </div>
+                </div>
+
+                <!-- Add to Cart -->
+                <button class="detail__add-btn" [class.detail__add-btn--added]="addedToCart"
+                    [disabled]="isOutOfStock || isAdding" (click)="onAddToCart()">
+                    <span *ngIf="!isAdding && !addedToCart">Add to Cart</span>
+                    <span *ngIf="isAdding">Adding...</span>
+                    <span *ngIf="addedToCart">✓ Added to Cart!</span>
+                </button>
+
+                <p *ngIf="isOutOfStock" class="detail__oos-msg">
+                    This product is currently out of stock.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div *ngIf="!loading && relatedProducts.length > 0" class="detail__related">
+            <h2 class="detail__related-title">You May Also Like</h2>
+            <div class="products-grid">
+                <app-product-card *ngFor="let p of relatedProducts" [product]="p">
+                </app-product-card>
+            </div>
+        </div>
+
+    </div>
+</div>

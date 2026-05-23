@@ -1,0 +1,147 @@
+<div class="catalog-page">
+
+  <!-- Category Banner -->
+  <div class="catalog-page__banner" *ngIf="categoryTitle">
+    <div class="catalog-page__banner-content">
+      <h1 class="catalog-page__banner-title">{{ categoryTitle }}</h1>
+      <p class="catalog-page__banner-desc">{{ categoryDesc }}</p>
+    </div>
+    <div class="catalog-page__banner-image" [style.backgroundImage]="'url(' + bannerImage + ')'"></div>
+  </div>
+
+  <!-- Breadcrumb -->
+  <div class="catalog-page__breadcrumb">
+    <a routerLink="/">HOME</a>
+    <span>/</span>
+    <span *ngIf="categoryTitle">{{ categoryTitle | uppercase }}</span>
+    <span *ngIf="!categoryTitle">ALL PRODUCTS</span>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="catalog-page__filter-bar">
+    <button class="catalog-page__filter-btn" (click)="showFilters = !showFilters">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="8" y1="12" x2="16" y2="12" />
+        <line x1="10" y1="18" x2="14" y2="18" />
+      </svg>
+      FILTERS <span *ngIf="activeFilterCount > 0">({{ activeFilterCount }})</span>
+    </button>
+
+    <!-- Active filter chips -->
+    <div class="catalog-page__chips">
+      <span class="filter-chip" *ngIf="filters.subCategoryId && activeSubcategoryName">
+        Category: {{ activeSubcategoryName }}
+        <button (click)="toggleSubcategory(filters.subCategoryId)">×</button>
+      </span>
+      <span class="filter-chip" *ngIf="filters.search">
+        Search: {{ filters.search }}
+        <button (click)="clearFilter('search')">×</button>
+      </span>
+      <span class="filter-chip" *ngIf="filters.minPrice || filters.maxPrice">
+        Price: EGP{{ filters.minPrice || 0 }}–{{ filters.maxPrice || '∞' }}
+        <button (click)="clearFilter('price')">×</button>
+      </span>
+      <button class="filter-chip filter-chip--clear" *ngIf="activeFilterCount > 0" (click)="clearAllFilters()">Clear
+        All</button>
+    </div>
+
+    <!-- Sort -->
+    <div class="catalog-page__sort">
+      <label class="catalog-page__sort-label">SORT BY:</label>
+      <select class="catalog-page__sort-select" [(ngModel)]="filters.sortBy" (change)="applyFilters()">
+        <option value="newest">Newest</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="best_sellers">Best Selling</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="catalog-page__body">
+
+    <!-- Sidebar Filters -->
+    <aside class="catalog-page__sidebar" [class.catalog-page__sidebar--open]="showFilters">
+
+      <!-- Search -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">SEARCH</h4>
+        <div class="filter-group__search">
+          <input type="text" placeholder="Search products..." [(ngModel)]="filters.search" (input)="onSearchInput()"
+            class="filter-group__input" />
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">CATEGORIES</h4>
+        <div class="filter-group__list">
+          <label class="filter-group__item" *ngFor="let cat of subcategories">
+            <input type="checkbox" [checked]="filters.subCategoryId === cat._id"
+              (change)="toggleSubcategory(cat._id)" />
+            <span>{{ cat.title }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Price Range -->
+      <div class="filter-group">
+        <h4 class="filter-group__title">PRICE RANGE</h4>
+        <div class="filter-group__price-inputs">
+          <input type="number" placeholder="Min" [(ngModel)]="filters.minPrice" class="filter-group__price-input"
+            (change)="applyFilters()" />
+          <span>–</span>
+          <input type="number" placeholder="Max" [(ngModel)]="filters.maxPrice" class="filter-group__price-input"
+            (change)="applyFilters()" />
+        </div>
+      </div>
+
+      <button class="filter-group__apply-btn" (click)="applyFilters(); showFilters = false">
+        APPLY FILTERS
+      </button>
+    </aside>
+
+    <!-- Products Grid -->
+    <div class="catalog-page__products">
+
+      <!-- Loading -->
+      <div class="catalog-page__grid" *ngIf="loading">
+        <div class="product-card-skeleton" *ngFor="let i of [1,2,3,4,5,6,7,8]"></div>
+      </div>
+
+      <!-- Empty -->
+      <div class="catalog-page__empty" *ngIf="!loading && products.length === 0">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c5c5d3" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <p>No products found. Try adjusting your filters.</p>
+        <button (click)="clearAllFilters()">Clear Filters</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="catalog-page__grid" *ngIf="!loading && products.length > 0">
+        <app-product-card *ngFor="let p of products" [product]="p"></app-product-card>
+      </div>
+
+      <!-- Pagination -->
+      <div class="catalog-page__pagination" *ngIf="totalPages > 1">
+        <button class="catalog-page__page-btn" [disabled]="currentPage === 1"
+          (click)="goToPage(currentPage - 1)">‹</button>
+
+        <button *ngFor="let p of pageNumbers" class="catalog-page__page-btn"
+          [class.catalog-page__page-btn--active]="p === currentPage" (click)="goToPage(p)">{{ p }}</button>
+
+        <button class="catalog-page__page-btn" [disabled]="currentPage === totalPages"
+          (click)="goToPage(currentPage + 1)">›</button>
+      </div>
+
+      <!-- Total count -->
+      <p class="catalog-page__count" *ngIf="!loading && total > 0">
+        SHOWING {{ products.length }} OF {{ total }} ITEMS
+      </p>
+
+    </div>
+  </div>
+</div>
