@@ -148,6 +148,9 @@ export class ProfilePage implements OnInit, OnDestroy {
           this.store.dispatch(updateProfileSuccess({ user: res.data }));
           this.notification.info("Avatar removed.");
         },
+        error: () => {
+          this.notification.error("Failed to remove avatar.");
+        },
       });
   }
 

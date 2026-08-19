@@ -44,7 +44,7 @@
                             <div class="star-selector">
                                 <button *ngFor="let i of [1,2,3,4,5]" type="button" class="star-selector__star"
                                     [class.star-selector__star--active]="i <= stars" (click)="setStars(i)">
-                                    ★
+                                    <span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span>
                                 </button>
                             </div>
                         </div>

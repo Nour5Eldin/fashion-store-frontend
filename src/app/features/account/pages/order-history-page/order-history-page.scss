@@ -9,7 +9,7 @@
     border: 1.5px solid #e5e7eb;
     border-radius: 999px;
     font-size: 13px;
-    background: #fff;
+    background: var(--color-canvas);
     color: #6b7280;
     cursor: pointer;
     transition: all 0.15s;
@@ -22,7 +22,7 @@
     &--active {
       background: #1e3a8a;
       border-color: #1e3a8a;
-      color: #fff;
+      color: var(--color-canvas);
     }
   }
 }
@@ -68,7 +68,7 @@
     height: 52px;
     border-radius: 6px;
     object-fit: cover;
-    border: 2px solid #fff;
+    border: 2px solid var(--color-canvas);
     margin-left: -8px;
 
     &:first-child {

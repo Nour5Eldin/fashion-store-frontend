@@ -64,15 +64,17 @@
               <div class="admin-table__actions">
                 <button class="admin-table__btn"
                         (click)="editingCatId = cat._id; catForm.patchValue(cat); showCatForm = true">
-                  ✏️ Edit
+                  <span class="material-icons" style="font-size:inherit;vertical-align:middle;">edit</span> Edit
                 </button>
                 <button class="admin-table__btn admin-table__btn--danger"
-                        (click)="onDeleteCat(cat._id)">🗑</button>
+                        (click)="onDeleteCat(cat._id)"><span class="material-icons" style="font-size:inherit;vertical-align:middle;">delete</span></button>
               </div>
             </td>
           </tr>
         </tbody>
       </table>
+      <app-empty-state *ngIf="!loading && categories.length === 0" icon="folder" title="No categories found" message="Click 'Add Category' to create one.">
+      </app-empty-state>
     </div>
 
     <!-- Subcategory Section -->
@@ -111,6 +113,57 @@
           <button type="submit" class="admin-btn admin-btn--primary">Save</button>
         </div>
       </form>
+    </div>
+
+    <!-- Subcategories Table -->
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Subcategory</th>
+            <th>Slug</th>
+            <th>Parent Category</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="loading">
+            <tr *ngFor="let i of [1,2,3,4]">
+              <td colspan="5">
+                <app-skeleton-loader height="40px"></app-skeleton-loader>
+              </td>
+            </tr>
+          </ng-container>
+
+          <tr *ngFor="let sub of subcategories">
+            <td class="admin-table__bold">{{ sub.title }}</td>
+            <td class="admin-table__muted">{{ sub.slug }}</td>
+            <td class="admin-table__muted">
+              {{ getCategoryName(sub.categoryId) }}
+            </td>
+            <td>
+              <span class="badge" [class.badge--green]="sub.isActive" [class.badge--red]="!sub.isActive">
+                {{ sub.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td>
+              <div class="admin-table__actions">
+                <button class="admin-table__btn"
+                        (click)="editingSubId = sub._id; subForm.patchValue(sub); showSubForm = true">
+                  <span class="material-icons" style="font-size:inherit;vertical-align:middle;">edit</span> Edit
+                </button>
+                <button class="admin-table__btn admin-table__btn--danger"
+                        (click)="onDeleteSub(sub._id)">
+                  <span class="material-icons" style="font-size:inherit;vertical-align:middle;">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <app-empty-state *ngIf="!loading && subcategories.length === 0" icon="folder_open" title="No subcategories found" message="Click 'Add Subcategory' to create one.">
+      </app-empty-state>
     </div>
   </div>
 </div>

@@ -2,7 +2,6 @@ import { Component, OnInit, OnDestroy } from "@angular/core";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
 import { AdminOrderService } from "../../services/admin-order.service";
-import { AdminProductService } from "../../services/admin-product.service";
 
 @Component({
   selector: "app-admin-dashboard",
@@ -19,7 +18,6 @@ export class AdminDashboard implements OnInit, OnDestroy {
 
   constructor(
     private orderSvc: AdminOrderService,
-    private productSvc: AdminProductService,
   ) { }
 
   ngOnInit(): void {

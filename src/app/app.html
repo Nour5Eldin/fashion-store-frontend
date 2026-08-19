@@ -3,14 +3,17 @@
     <div class="loading-bar__progress"></div>
   </div>
 
-  <!-- Header -->
-   <app-header></app-header>
+  <!-- Header: hidden on admin pages -->
+  <app-header *ngIf="!(isAdminPage$ | async)"></app-header>
 
   <!-- Main Content -->
-  <main class="app-main">
+  <main
+    class="app-main"
+    [class.app-main--inner]="!(isHomePage$ | async) && !(isAdminPage$ | async)"
+    [class.app-main--admin]="isAdminPage$ | async">
     <router-outlet></router-outlet>
   </main>
 
-  <!-- Footer -->
-  <app-footer></app-footer>
+  <!-- Footer: hidden on admin pages -->
+  <app-footer *ngIf="!(isAdminPage$ | async)"></app-footer>
 </div>

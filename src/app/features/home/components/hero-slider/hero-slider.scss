@@ -55,7 +55,7 @@
   &__title {
     font-size: 52px;
     font-weight: 700;
-    color: #fff;
+    color: var(--color-canvas);
     line-height: 1.15;
     margin-bottom: 16px;
     letter-spacing: -1px;
@@ -84,7 +84,7 @@
     align-items: center;
     gap: 8px;
     padding: 14px 32px;
-    background: #fff;
+    background: var(--color-canvas);
     color: #1a1a1a;
     border: none;
     border-radius: 8px;
@@ -95,7 +95,7 @@
 
     &:hover {
       background: #1e3a8a;
-      color: #fff;
+      color: var(--color-canvas);
       gap: 12px;
     }
   }
@@ -115,7 +115,7 @@
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
-    color: #fff;
+    color: var(--color-canvas);
     font-size: 24px;
     cursor: pointer;
     transition: all 0.2s;
@@ -162,7 +162,7 @@
     transition: all 0.3s;
 
     &--active {
-      background: #fff;
+      background: var(--color-canvas);
       width: 24px;
     }
   }

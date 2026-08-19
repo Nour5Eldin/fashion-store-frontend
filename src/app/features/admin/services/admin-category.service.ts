@@ -48,6 +48,12 @@ export class AdminCategoryService {
     );
   }
 
+  getSubcategories(): Observable<ApiResponse<PaginatedResponse<Subcategory>>> {
+    return this.http.get<ApiResponse<PaginatedResponse<Subcategory>>>(
+      API.ADMIN.SUBCATEGORIES
+    );
+  }
+
   createSubcategory(data: {
     title: string;
     categoryId: string;

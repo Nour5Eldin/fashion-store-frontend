@@ -1,8 +1,8 @@
 import { Component, OnInit, OnDestroy, HostListener } from "@angular/core";
-import { Router } from "@angular/router";
+import { NavigationEnd, Router } from "@angular/router";
 import { Store } from "@ngrx/store";
 import { Observable, Subject } from "rxjs";
-import { takeUntil } from "rxjs/operators";
+import { filter, takeUntil } from "rxjs/operators";
 import { AppState } from "../../store/app.state";
 import { selectUser, selectIsLoggedIn, selectIsAdmin } from "../../store/auth/auth.selectors";
 import { selectCartTotalItems } from "../../store/cart/cart.selectors";
@@ -15,7 +15,6 @@ const TOPS_KEYWORDS = ["t-shirt", "jacket", "sweater", "coat", "top", "hoodie", 
 const BOTTOMS_KEYWORDS = ["jean", "short", "trouser", "pant", "jogger", "skirt"];
 const FORMAL_KEYWORDS = ["formal", "suit", "dress", "blazer"];
 
-// واجهة لترتيب بيانات المنيو
 export interface MegaMenuItem {
   label: string;
   catId: string;
@@ -40,18 +39,17 @@ export class Header implements OnInit, OnDestroy {
   isLoggedIn$: Observable<boolean>;
   isAdmin$: Observable<boolean>;
   cartCount$: Observable<number>;
-
+  isHomePage = true;
   isScrolled = false;
   isSearchOpen = false;
+  searchQuery = '';
   isMobileMenuOpen = false;
   isAccountMenuOpen = false;
-  activeMegaMenu: "men" | "women" | null = null;
-
+  activeMegaMenu: "men" | "women" | "kids" | null = null;
   allCategories: NavCategory[] = [];
-
-  // المتغيرات اللي هتشيل الداتا بعد ما تتقسم (عشان الأداء)
   menMenu: MegaMenuData = { tops: [], bottoms: [], formal: [] };
   womenMenu: MegaMenuData = { tops: [], bottoms: [], formal: [] };
+  kidsMenu: MegaMenuData = { tops: [], bottoms: [], formal: [] };
 
   private destroy$ = new Subject<void>();
 
@@ -64,11 +62,22 @@ export class Header implements OnInit, OnDestroy {
     this.isLoggedIn$ = this.store.select(selectIsLoggedIn);
     this.isAdmin$ = this.store.select(selectIsAdmin);
     this.cartCount$ = this.store.select(selectCartTotalItems);
+    this.router.events.pipe(filter((event): event is NavigationEnd => event
+      instanceof NavigationEnd), takeUntil(this.destroy$)).subscribe((event:
+        NavigationEnd) => {
+        this.isHomePage = event.urlAfterRedirects === '/' ||
+          event.urlAfterRedirects === '';
+      })
   }
 
   @HostListener("window:scroll")
   onScroll(): void {
-    this.isScrolled = window.scrollY > 10;
+    this.isScrolled = window.scrollY > 900;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscKey(): void {
+    this.closeMenus();
   }
 
   ngOnInit(): void {
@@ -77,7 +86,7 @@ export class Header implements OnInit, OnDestroy {
       .subscribe({
         next: res => {
           this.allCategories = res.data;
-          this.buildMenus(); // بنبني القوائم مرة واحدة أول ما الداتا تيجي
+          this.buildMenus();
         },
         error: () => { this.allCategories = []; },
       });
@@ -94,22 +103,21 @@ export class Header implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  // ─── حل مشكلة اختلاط الأقسام ──────────────────────────────────────────────────
-
-  private getSubsForGender(cat: NavCategory, gender: "men" | "women"): NavSubcategory[] {
+  private getSubsForGender(cat: NavCategory, gender: "men" | "women" | "kids"): NavSubcategory[] {
     return cat.subcategories.filter(sub => {
       const title = sub.title.toLowerCase();
 
       if (gender === 'women') {
         return title.includes('women');
-      } else {
-        // للرجالة: لازم الكلمة تحتوي على men، بس ممنوع تحتوي على women!
-        return title.includes('men') && !title.includes('women');
       }
+
+      if (gender === 'kids') {
+        return title.includes('kids') || title.includes('child') || title.includes('boy') || title.includes('girl');
+      }
+
+      return title.includes('men') && !title.includes('women') && !title.includes('kids');
     });
   }
-
-  // ─── تجهيز القوائم (Performance Fix) ────────────────────────────────────────
 
   private buildMenus(): void {
     this.menMenu = {
@@ -123,26 +131,35 @@ export class Header implements OnInit, OnDestroy {
       bottoms: this.extractItems("women", BOTTOMS_KEYWORDS),
       formal: this.extractItems("women", FORMAL_KEYWORDS)
     };
+
+    this.kidsMenu = {
+      tops: this.extractItems("kids", TOPS_KEYWORDS),
+      bottoms: this.extractItems("kids", BOTTOMS_KEYWORDS),
+      formal: this.extractItems("kids", FORMAL_KEYWORDS)
+    };
   }
 
-  private extractItems(gender: "men" | "women", keywords: string[]): MegaMenuItem[] {
+  private extractItems(gender: "men" | "women" | "kids", keywords: string[]): MegaMenuItem[] {
     const items: MegaMenuItem[] = [];
 
     this.allCategories.forEach(cat => {
-      const matchesKeyword = keywords.some(kw => cat.title.toLowerCase().includes(kw));
-      if (!matchesKeyword) return;
-
       const subs = this.getSubsForGender(cat, gender);
+
       subs.forEach(sub => {
-        items.push({ label: sub.title, catId: cat._id, subId: sub._id });
+        const subTitle = sub.title.toLowerCase();
+        const catTitle = cat.title.toLowerCase();
+
+        const matches = keywords.some(kw => subTitle.includes(kw) || catTitle.includes(kw));
+        if (matches) {
+          items.push({ label: sub.title, catId: cat._id, subId: sub._id });
+        }
       });
     });
 
     return items;
   }
 
-  // ─── Actions ──────────────────────────────────────────────────────────────
-  openMegaMenu(menu: "men" | "women"): void { this.activeMegaMenu = menu; }
+  openMegaMenu(menu: "men" | "women" | "kids"): void { this.activeMegaMenu = menu; }
   closeMegaMenu(): void { this.activeMegaMenu = null; }
 
   onLogout(): void {
@@ -160,12 +177,15 @@ export class Header implements OnInit, OnDestroy {
     this.activeMegaMenu = null;
   }
 
-  navigateTo(catId?: string, subId?: string, sortBy?: string): void {
+  navigateTo(catId?: string, subId?: string, sortBy?: string, genderSearch?: string): void {
     const params: Record<string, string> = {};
     if (catId) params["categoryId"] = catId;
     if (subId) params["subCategoryId"] = subId;
     if (sortBy) params["sortBy"] = sortBy;
+    if (genderSearch) params["search"] = genderSearch;
+    else if (this.searchQuery.trim()) params["search"] = this.searchQuery.trim();
     this.router.navigate(["/products"], { queryParams: params });
     this.closeMenus();
+    this.searchQuery = '';
   }
 }

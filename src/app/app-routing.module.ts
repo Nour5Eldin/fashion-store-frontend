@@ -45,6 +45,12 @@ const routes: Routes = [
       import("./features/admin/admin.module").then(m => m.AdminModule),
   },
   {
+    path: "reviews",
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import("./features/reviews/reviews.module").then(m => m.ReviewsModule),
+  },
+  {
     path: "not-found",
     loadChildren: () =>
       import("./features/not-found/not-found.module").then(m => m.NotFoundModule)

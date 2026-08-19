@@ -10,7 +10,7 @@
 }
 
 .arm {
-  background: #fff;
+  background: var(--color-canvas);
   border-radius: 16px;
   width: 100%;
   max-width: 520px;
@@ -89,7 +89,7 @@
     border: 1.5px solid transparent;
 
     &--cancel {
-      background: #fff;
+      background: var(--color-canvas);
       border-color: #e5e7eb;
       color: #374151;
       &:hover {
@@ -100,7 +100,7 @@
 
     &--confirm {
       background: #1e3a8a;
-      color: #fff;
+      color: var(--color-canvas);
       &:hover:not(:disabled) {
         opacity: 0.9;
       }

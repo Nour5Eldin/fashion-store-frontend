@@ -82,7 +82,7 @@
                         <app-skeleton-loader *ngFor="let i of [1,2]" height="100px"></app-skeleton-loader>
                     </ng-container>
                     <!-- Empty -->
-                    <app-empty-state *ngIf="!loading && addresses.length === 0 && !showForm" icon="📍"
+                    <app-empty-state *ngIf="!loading && addresses.length === 0 && !showForm" icon="location_on"
                         title="No addresses saved" message="Add a delivery address to speed up checkout."
                         btnText="Add Address" (btnClick)="openAddForm()">
                     </app-empty-state>

@@ -23,7 +23,7 @@
     <!-- Error -->
     <app-empty-state
       *ngIf="error && !loading"
-      icon="😕"
+      icon="sentiment_dissatisfied"
       title="Couldn't load products"
       message="Please try again later."
       btnText="Refresh"
@@ -41,7 +41,7 @@
     <!-- Empty -->
     <app-empty-state
       *ngIf="!loading && !error && products.length === 0"
-      icon="👕"
+      icon="checkroom"
       title="Coming Soon"
       message="New products will be available soon.">
     </app-empty-state>

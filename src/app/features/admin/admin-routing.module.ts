@@ -7,6 +7,9 @@ import { CategoryManagement } from "./pages/category-management/category-managem
 import { OrderManagement } from "./pages/order-management/order-management";
 import { TestimonialManagement } from "./pages/testimonial-management/testimonial-management";
 import { ContentManagement } from "./pages/content-management/content-management";
+import { SalesReports } from "./pages/sales-reports/sales-reports";
+import { ReviewManagement } from "./pages/review-management/review-management";
+import { ReviewAnalytics } from "./pages/review-analytics/review-analytics";
 
 const routes: Routes = [
   { path: "", redirectTo: "dashboard", pathMatch: "full" },
@@ -16,6 +19,9 @@ const routes: Routes = [
   { path: "orders", component: OrderManagement },
   { path: "testimonials", component: TestimonialManagement },
   { path: "content", component: ContentManagement },
+  { path: "reports", component: SalesReports },
+  { path: "reviews", component: ReviewManagement },
+  { path: "review-analytics", component: ReviewAnalytics },
 ];
 
 @NgModule({

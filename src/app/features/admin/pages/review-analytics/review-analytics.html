@@ -10,14 +10,14 @@
         <div class="ra-summary" *ngIf="!loading">
             <div class="ra-avg">
                 <span class="ra-avg__num">{{ avgRating }}</span>
-                <span class="ra-avg__stars">★★★★★</span>
+                <span class="ra-avg__stars"><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span></span>
                 <span class="ra-avg__label">Average Rating</span>
                 <span class="ra-avg__total">{{ pagination.total || 0 }} reviews</span>
             </div>
 
             <div class="ra-breakdown">
                 <div *ngFor="let item of ratingBreakdown" class="ra-breakdown__row">
-                    <span class="ra-breakdown__star">{{ item.star }}★</span>
+                    <span class="ra-breakdown__star">{{ item.star }}<span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span></span>
                     <div class="ra-breakdown__bar-track">
                         <div class="ra-breakdown__bar-fill" [style.width]="item.pct + '%'">
                         </div>

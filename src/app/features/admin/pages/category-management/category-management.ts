@@ -63,6 +63,18 @@ export class CategoryManagement implements OnInit, OnDestroy {
       .subscribe({
         next: res => {
           this.categories = res.data.data;
+          this.loadSubcategories();
+        },
+        error: () => { this.loading = false; },
+      });
+  }
+
+  loadSubcategories(): void {
+    this.categorySvc.getSubcategories()
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: res => {
+          this.subcategories = res.data.data;
           this.loading = false;
         },
         error: () => { this.loading = false; },
@@ -131,6 +143,7 @@ export class CategoryManagement implements OnInit, OnDestroy {
         this.showSubForm = false;
         this.editingSubId = null;
         this.subForm.reset({ isActive: true });
+        this.loadSubcategories();
       },
       error: err => this.notify.error(err.error?.message || "Failed."),
     });
@@ -141,8 +154,16 @@ export class CategoryManagement implements OnInit, OnDestroy {
     this.categorySvc.deleteSubcategory(id)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => this.notify.success("Subcategory deleted."),
+        next: () => {
+          this.subcategories = this.subcategories.filter(s => s._id !== id);
+          this.notify.success("Subcategory deleted.");
+        },
         error: err => this.notify.error(err.error?.message || "Failed."),
       });
+  }
+
+  getCategoryName(categoryId: string): string {
+    const cat = this.categories.find(c => c._id === categoryId);
+    return cat?.title || categoryId;
   }
 }

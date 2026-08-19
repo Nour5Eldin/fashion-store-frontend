@@ -1,0 +1,101 @@
+<div class="admin-page">
+    <app-admin-sidebar></app-admin-sidebar>
+
+    <div class="admin-content">
+        <div class="admin-topbar">
+            <h1 class="admin-topbar__title">Users</h1>
+            <span class="admin-topbar__count" *ngIf="!loading">
+                {{ pagination.total || 0 }} total users
+            </span>
+        </div>
+
+        <!-- Filters -->
+        <div class="admin-filters">
+            <select class="admin-select" [(ngModel)]="filters.role" (change)="filters.page=1; load()">
+                <option value="">All Roles</option>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <select class="admin-select" [(ngModel)]="filters.isActive" (change)="filters.page=1; load()">
+                <option value="">All Status</option>
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+
+            <input class="admin-search" type="text" placeholder="Search by name or mobile..."
+                [(ngModel)]="filters.search" (keyup.enter)="filters.page=1; load()" />
+        </div>
+
+        <!-- Table -->
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Mobile</th>
+                        <th>Gender</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="loading">
+                        <td colspan="6">
+                            <app-skeleton-loader *ngFor="let i of [1,2,3,4,5]" height="40px"></app-skeleton-loader>
+                        </td>
+                    </tr>
+
+                    <tr *ngFor="let u of users">
+                        <td>
+                            <div class="user-cell">
+                                <div class="user-cell__avatar">
+                                    <img *ngIf="u.avatar" [src]="u.avatar" [alt]="u.name" />
+                                    <span *ngIf="!u.avatar">{{ getInitial(u.name) }}</span>
+                                </div>
+                                <div>
+                                    <p class="user-cell__name">{{ u.name }}</p>
+                                    <p class="user-cell__email" *ngIf="u.email">{{ u.email }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ u.mobile }}</td>
+                        <td>
+                            <span class="badge" [class.badge--blue]="u.gender === 'male'"
+                                [class.badge--pink]="u.gender === 'female'">
+                                {{ u.gender | titlecase }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge" [class.badge--amber]="u.role === 'admin'"
+                                [class.badge--muted]="u.role === 'user'">
+                                {{ u.role | titlecase }}
+                            </span>
+                        </td>
+                        <td>
+                            <label class="toggle-switch">
+                                <input type="checkbox" [checked]="u.isActive" (change)="onToggleActive(u)" />
+                                <span class="toggle-switch__slider"></span>
+                            </label>
+                        </td>
+                        <td class="admin-table__muted">
+                            {{ u.createdAt | date:'d MMM yyyy' }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <app-empty-state *ngIf="!loading && users.length === 0" icon="people" title="No users found"
+                message="No users match your current filters.">
+            </app-empty-state>
+        </div>
+
+        <app-pagination *ngIf="!loading && (pagination.totalPages || 0) > 1"
+            [currentPage]="pagination.page || 1"
+            [totalPages]="pagination.totalPages || 1"
+            [totalItems]="pagination.total || 0" [limit]="20"
+            (pageChange)="onPageChange($event)">
+        </app-pagination>
+    </div>
+</div>

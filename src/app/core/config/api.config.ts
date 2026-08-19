@@ -81,5 +81,7 @@ export const API = {
         CONTENT_SLIDES: `${environment.apiUrl}/admin/content/slides`,
         CONTENT_SLIDE: (id: string) => `${environment.apiUrl}/admin/content/slides/${id}`,
         CONTENT_CAMPAIGN: `${environment.apiUrl}/admin/content/campaign`,
+        USERS: `${environment.apiUrl}/admin/users`,
+        USER: (id: string) => `${environment.apiUrl}/admin/users/${id}`,
     },
 } as const;

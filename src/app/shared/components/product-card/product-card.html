@@ -1,44 +1,31 @@
-<div class="product-card" [class.product-card--out-of-stock]="isOutOfStock" (mouseenter)="isHovered = true"
-    (mouseleave)="isHovered = false">
+<div class="product-card" [class.product-card--oos]="isOutOfStock"
+    (mouseenter)="isHovered = true" (mouseleave)="isHovered = false">
 
     <!-- Image -->
     <a [routerLink]="['/products', product.slug]" class="product-card__image-wrap">
         <img [src]="isHovered && product.images[1] ? product.images[1] : product.mainImage" [alt]="product.name"
             class="product-card__image" loading="lazy" />
 
-        <!-- Badges -->
-        <div class="product-card__badges">
-            <span *ngIf="showBadge" class="product-card__badge product-card__badge--gold">
-                ★ Best Seller
-            </span>
-        </div>
+        <!-- Sold Out overlay -->
+        <div *ngIf="isOutOfStock" class="product-card__sold-out">Sold Out</div>
 
-        <!-- Out of Stock Overlay -->
-        <div *ngIf="isOutOfStock" class="product-card__overlay">
-            <span>Out of Stock</span>
+        <!-- Quick Add -->
+        <div *ngIf="!isOutOfStock" class="product-card__hover-action"
+            [class.product-card__hover-action--visible]="isHovered">
+            <button class="product-card__add-btn" [class.product-card__add-btn--added]="isAdding"
+                (click)="onAddToCart($event)" [disabled]="isAdding">
+                <ng-container *ngIf="isAdding"><span class="material-icons" style="font-size:inherit;vertical-align:middle;">check</span> Added</ng-container><ng-container *ngIf="!isAdding">Quick Add</ng-container>
+            </button>
         </div>
-
-        <!-- Quick Add (on hover) -->
-        <button *ngIf="!isOutOfStock" class="product-card__quick-add"
-            [class.product-card__quick-add--visible]="isHovered" [class.product-card__quick-add--adding]="isAdding"
-            (click)="onAddToCart($event)" [disabled]="isAdding">
-            {{ isAdding ? 'Added ✓' : 'Add to Cart' }}
-        </button>
     </a>
 
     <!-- Info -->
-    <div class="product-card__info">
+    <div class="product-card__body">
         <a [routerLink]="['/products', product.slug]" class="product-card__name">
             {{ product.name }}
         </a>
-
-        <div class="product-card__bottom">
-            <span class="product-card__price">
-                {{ product.price | currency:'EGP':'symbol':'1.0-0' }}
-            </span>
-
-            <!-- Stock Badge -->
-            <app-stock-badge [stock]="product.stock"></app-stock-badge>
-        </div>
+        <span class="product-card__price">
+            EGP {{ product.price | number }}
+        </span>
     </div>
 </div>

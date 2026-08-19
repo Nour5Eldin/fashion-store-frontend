@@ -7,7 +7,7 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
   styleUrls: ["./empty-state.scss"],
 })
 export class EmptyState {
-  @Input() icon = "📦";
+  @Input() icon = "";
   @Input() title = "Nothing here yet";
   @Input() message = "";
   @Input() btnText = "";

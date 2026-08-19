@@ -39,7 +39,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #fff;
+    background: var(--color-canvas);
     border-radius: 8px;
     padding: 12px;
   }
@@ -105,7 +105,7 @@
   &__re-add {
     padding: 7px 16px;
     background: #1e3a8a;
-    color: #fff;
+    color: var(--color-canvas);
     border: none;
     border-radius: 6px;
     font-size: 13px;

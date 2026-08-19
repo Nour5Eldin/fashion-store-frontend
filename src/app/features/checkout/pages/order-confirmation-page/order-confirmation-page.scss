@@ -11,7 +11,7 @@
 .checkout__done {
   max-width: 520px;
   margin: 0 auto;
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 20px;
   padding: 56px 40px;
@@ -65,7 +65,7 @@
 
     &--primary {
       background: #1e3a8a;
-      color: #fff;
+      color: var(--color-canvas);
 
       &:hover {
         opacity: 0.9;
@@ -78,7 +78,7 @@
 
       &:hover {
         background: #1e3a8a;
-        color: #fff;
+        color: var(--color-canvas);
       }
     }
   }

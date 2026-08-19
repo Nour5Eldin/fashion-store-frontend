@@ -41,7 +41,7 @@
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
   font-size: 13px;
-  background: #fff;
+  background: var(--color-canvas);
   outline: none;
   min-width: 160px;
   cursor: pointer;
@@ -68,7 +68,7 @@
 
 // ─── Testimonial Card ─────────────────────────────────────────────────────
 .testimonial-admin-card {
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 12px;
   padding: 18px;
@@ -99,7 +99,7 @@
     height: 36px;
     border-radius: 50%;
     background: #1e3a8a;
-    color: #fff;
+    color: var(--color-canvas);
     font-size: 14px;
     font-weight: 700;
     display: flex;
@@ -179,7 +179,7 @@
   padding: 7px 16px;
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-canvas);
   font-size: 12px;
   font-weight: 500;
   color: #374151;
@@ -189,7 +189,7 @@
   &--success {
     background: #16a34a;
     border-color: #16a34a;
-    color: #fff;
+    color: var(--color-canvas);
     &:hover {
       opacity: 0.9;
     }
@@ -198,7 +198,7 @@
   &--danger {
     background: #dc2626;
     border-color: #dc2626;
-    color: #fff;
+    color: var(--color-canvas);
     &:hover {
       opacity: 0.9;
     }

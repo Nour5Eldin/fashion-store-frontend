@@ -25,14 +25,14 @@
 
         <!-- KPI Cards -->
         <div *ngIf="report && !loading" class="sr-kpis">
-            <app-kpi-card icon="💰" label="Total Revenue" [value]="'EGP ' + (report.totalRevenue | number)"
+            <app-kpi-card icon="attach_money" label="Total Revenue" [value]="'EGP ' + (report.totalRevenue | number)"
                 color="green">
             </app-kpi-card>
-            <app-kpi-card icon="📦" label="Total Orders" [value]="report.totalOrders" color="blue">
+            <app-kpi-card icon="inventory_2" label="Total Orders" [value]="report.totalOrders" color="blue">
             </app-kpi-card>
-            <app-kpi-card icon="👕" label="Units Sold" [value]="report.totalUnits" color="purple">
+            <app-kpi-card icon="checkroom" label="Units Sold" [value]="report.totalUnits" color="purple">
             </app-kpi-card>
-            <app-kpi-card icon="📊" label="Avg Order Value"
+            <app-kpi-card icon="bar_chart" label="Avg Order Value"
                 [value]="'EGP ' + (report.averageOrderValue | number:'1.0-0')" color="amber">
             </app-kpi-card>
         </div>
@@ -73,7 +73,7 @@
 
         <!-- Empty -->
         <app-skeleton-loader *ngIf="loading" height="300px"></app-skeleton-loader>
-        <app-empty-state *ngIf="!loading && !report" icon="📈" title="Generate a report"
+        <app-empty-state *ngIf="!loading && !report" icon="trending_up" title="Generate a report"
             message="Select a date range and click Generate Report.">
         </app-empty-state>
 

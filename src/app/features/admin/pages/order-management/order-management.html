@@ -63,7 +63,7 @@
                     </tbody>
                 </table>
 
-                <app-empty-state *ngIf="!loading && orders.length === 0" icon="📦" title="No orders found">
+                <app-empty-state *ngIf="!loading && orders.length === 0" icon="inventory_2" title="No orders found">
                 </app-empty-state>
 
                 <app-pagination *ngIf="!loading && (pagination.totalPages || 0) > 1"
@@ -121,7 +121,7 @@
                     <!-- Refund -->
                     <div *ngIf="selectedOrder.refundRequested && selectedOrder.refundStatus === 'pending'"
                         class="order-panel__refund">
-                        <p class="order-panel__label">⚠️ Refund Requested</p>
+                        <p class="order-panel__label"><span class="material-icons" style="font-size:inherit;vertical-align:middle;">warning</span> Refund Requested</p>
                         <div class="order-panel__refund-actions">
                             <button class="admin-btn admin-btn--success"
                                 (click)="handleRefund(selectedOrder, 'approved')">

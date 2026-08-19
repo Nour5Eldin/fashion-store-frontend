@@ -67,7 +67,7 @@
                         <div class="profile-info__row">
                             <span class="profile-info__label">Marketing Emails</span>
                             <span class="profile-info__value">
-                                {{ user?.emailConsent ? 'Subscribed ✓' : 'Not subscribed' }}
+                                <ng-container *ngIf="user?.emailConsent">Subscribed <span class="material-icons" style="font-size:inherit;vertical-align:middle;">check</span></ng-container><ng-container *ngIf="!user?.emailConsent">Not subscribed</ng-container>
                             </span>
                         </div>
                     </div>
@@ -129,7 +129,7 @@
                                 <input class="form-field__input" [type]="showCurrent ? 'text' : 'password'"
                                     formControlName="currentPassword" />
                                 <button type="button" class="form-field__toggle" (click)="showCurrent = !showCurrent">
-                                    {{ showCurrent ? '🙈' : '👁️' }}
+                                    <span class="material-icons" style="font-size:inherit;vertical-align:middle;">{{ showCurrent ? "visibility_off" : "visibility" }}</span>
                                 </button>
                             </div>
                         </div>
@@ -140,7 +140,7 @@
                                 <input class="form-field__input" [type]="showNew ? 'text' : 'password'"
                                     formControlName="newPassword" />
                                 <button type="button" class="form-field__toggle" (click)="showNew = !showNew">
-                                    {{ showNew ? '🙈' : '👁️' }}
+                                    <span class="material-icons" style="font-size:inherit;vertical-align:middle;">{{ showNew ? "visibility_off" : "visibility" }}</span>
                                 </button>
                             </div>
                             <span class="form-field__error"
@@ -155,7 +155,7 @@
                                 <input class="form-field__input" [type]="showConfirm ? 'text' : 'password'"
                                     formControlName="confirmPassword" />
                                 <button type="button" class="form-field__toggle" (click)="showConfirm = !showConfirm">
-                                    {{ showConfirm ? '🙈' : '👁️' }}
+                                    <span class="material-icons" style="font-size:inherit;vertical-align:middle;">{{ showConfirm ? "visibility_off" : "visibility" }}</span>
                                 </button>
                             </div>
                         </div>

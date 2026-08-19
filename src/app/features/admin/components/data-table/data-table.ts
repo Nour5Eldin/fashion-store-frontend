@@ -17,7 +17,7 @@ export class DataTable {
   @Input() columns: TableColumn[] = [];
   @Input() rows: any[] = [];
   @Input() loading = false;
-  @Input() emptyIcon = "📋";
+  @Input() emptyIcon="assignment";
   @Input() emptyMessage = "No data found";
   @Output() rowClick = new EventEmitter<any>();
   @Output() sort = new EventEmitter<{ key: string; dir: "asc" | "desc" }>();

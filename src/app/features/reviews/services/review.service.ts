@@ -26,6 +26,18 @@ export class ReviewService {
     );
   }
 
+  getMyReviews(
+    options: { page?: number; limit?: number } = {}
+  ): Observable<ApiResponse<PaginatedResponse<Review & { productName?: string; productImage?: string }>>> {
+    const params: Record<string, string> = {};
+    if (options.page) params["page"] = String(options.page);
+    if (options.limit) params["limit"] = String(options.limit);
+
+    return this.http.get<ApiResponse<any>>(
+      `${API.BASE}/reviews/my-reviews`, { params }
+    );
+  }
+
   createReview(
     productId: string,
     data: { stars: number; comment: string; images?: File[] }

@@ -132,9 +132,9 @@
                         <!-- Refund Pending -->
                         <div *ngIf="order.refundRequested" class="refund-status">
                             <span *ngIf="order.refundStatus === 'pending'">Refund request pending review</span>
-                            <span *ngIf="order.refundStatus === 'approved'" style="color:#16a34a">✓ Refund
+                            <span *ngIf="order.refundStatus === 'approved'" style="color:#16a34a"><span class="material-icons" style="font-size:inherit;vertical-align:middle;">check</span> Refund
                                 approved</span>
-                            <span *ngIf="order.refundStatus === 'refused'" style="color:#dc2626">✗ Refund refused</span>
+                            <span *ngIf="order.refundStatus === 'refused'" style="color:#dc2626"><span class="material-icons" style="font-size:inherit;vertical-align:middle;">close</span> Refund refused</span>
                         </div>
                     </div>
 

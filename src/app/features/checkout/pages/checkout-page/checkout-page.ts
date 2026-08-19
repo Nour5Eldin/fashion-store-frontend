@@ -2,7 +2,8 @@ import { Component, OnInit, OnDestroy } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
 import { Subject } from "rxjs";
-import { takeUntil } from "rxjs/operators";
+import { forkJoin } from "rxjs";
+import { takeUntil, finalize } from "rxjs/operators";
 import { CheckoutService } from "../../services/checkout.Service";
 import { NotificationService } from "../../../../core/services/notification.service";
 import { Address, CartItem, CartResponse, } from "../../../../core/models/api-response.model";
@@ -55,28 +56,35 @@ export class CheckoutPage implements OnInit, OnDestroy {
   loadData(): void {
     this.loading = true;
 
-    Promise.all([
-      this.checkout.getAddresses().toPromise(),
-      this.checkout.getCart().toPromise(),
-    ]).then(([addrRes, cartRes]) => {
-      this.addresses = addrRes?.data || [];
-      this.cartData = cartRes?.data || null;
-      this.loading = false;
+    forkJoin({
+      addresses: this.checkout.getAddresses(),
+      cart: this.checkout.getCart(),
+    })
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => { this.loading = false; })
+      )
+      .subscribe({
+        next: ({ addresses, cart }) => {
+          this.addresses = addresses?.data || [];
+          this.cartData = cart?.data || null;
 
-      // Pre-select default address
-      const defaultAddr = this.addresses.find(a => a.isDefault);
-      if (defaultAddr) {
-        this.form.patchValue({ addressId: defaultAddr._id });
-      }
+          // Pre-select default address
+          const defaultAddr = this.addresses.find(a => a.isDefault);
+          if (defaultAddr) {
+            this.form.patchValue({ addressId: defaultAddr._id });
+          }
 
-      // Redirect if cart is empty
-      if (!this.cartData?.activeItems?.length) {
-        this.notification.warning("Your cart is empty.");
-        this.router.navigate(["/cart"]);
-      }
-    }).catch(() => {
-      this.loading = false;
-    });
+          // Redirect if cart is empty
+          if (!this.cartData?.activeItems?.length) {
+            this.notification.warning("Your cart is empty.");
+            this.router.navigate(["/cart"]);
+          }
+        },
+        error: () => {
+          this.notification.error("Failed to load checkout data. Please try again.");
+        },
+      });
   }
 
   selectAddress(id: string): void {
@@ -98,17 +106,18 @@ export class CheckoutPage implements OnInit, OnDestroy {
     this.checkout.placeOrder({
       addressId: this.form.value.addressId,
       phoneNumber: this.form.value.phoneNumber,
-    }).pipe(takeUntil(this.destroy$))
+    }).pipe(
+      takeUntil(this.destroy$),
+      finalize(() => { this.loading = false; })
+    )
       .subscribe({
         next: res => {
-          this.loading = false;
           this.orderId = res.data._id;
           this.step = "done";
           this.notification.success("Order placed successfully!");
           window.scrollTo({ top: 0, behavior: "smooth" });
         },
         error: err => {
-          this.loading = false;
           this.notification.error(err.error?.message || "Failed to place order.");
         },
       });

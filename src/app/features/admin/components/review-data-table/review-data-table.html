@@ -24,7 +24,7 @@
                 <td class="rdt__muted">{{ getProductName(r) }}</td>
                 <td>
                     <span class="rdt__stars">
-                        <span *ngFor="let s of getStars(r.stars)">★</span>
+                        <span *ngFor="let s of getStars(r.stars)"><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span></span>
                     </span>
                 </td>
                 <td class="rdt__comment">{{ r.comment }}</td>
@@ -43,6 +43,6 @@
             </tr>
         </tbody>
     </table>
-    <app-empty-state *ngIf="!loading && reviews.length === 0" icon="💬" title="No reviews found">
+    <app-empty-state *ngIf="!loading && reviews.length === 0" icon="chat" title="No reviews found">
     </app-empty-state>
 </div>

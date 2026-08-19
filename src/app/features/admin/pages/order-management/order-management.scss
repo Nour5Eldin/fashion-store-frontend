@@ -42,7 +42,7 @@
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
   font-size: 13px;
-  background: #fff;
+  background: var(--color-canvas);
   color: #374151;
   cursor: pointer;
   outline: none;
@@ -58,7 +58,7 @@
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
   font-size: 13px;
-  background: #fff;
+  background: var(--color-canvas);
   outline: none;
   min-width: 220px;
 
@@ -84,7 +84,7 @@
 
 // ─── Table Wrap ───────────────────────────────────────────────────────────
 .admin-table-wrap {
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 14px;
   overflow: hidden;
@@ -170,7 +170,7 @@
   padding: 9px 18px;
   border: 1.5px solid #e5e7eb;
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-canvas);
   font-size: 13px;
   font-weight: 500;
   color: #374151;
@@ -186,18 +186,18 @@
   &--primary {
     background: #1e3a8a;
     border-color: #1e3a8a;
-    color: #fff;
+    color: var(--color-canvas);
     &:hover {
       opacity: 0.9;
       border-color: #1e3a8a;
-      color: #fff;
+      color: var(--color-canvas);
     }
   }
 
   &--success {
     background: #16a34a;
     border-color: #16a34a;
-    color: #fff;
+    color: var(--color-canvas);
     &:hover {
       opacity: 0.9;
     }
@@ -206,7 +206,7 @@
   &--danger {
     background: #dc2626;
     border-color: #dc2626;
-    color: #fff;
+    color: var(--color-canvas);
     &:hover {
       opacity: 0.9;
     }
@@ -220,7 +220,7 @@
 
 // ─── Order Side Panel ─────────────────────────────────────────────────────
 .order-panel {
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 14px;
   overflow: hidden;

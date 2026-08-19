@@ -9,7 +9,7 @@
         <!-- Filter -->
         <div class="admin-filters">
             <select class="admin-select" [(ngModel)]="filterStatus" (change)="page=1; load()">
-                <option value="">
+                <option value="">All Testimonials</option>
                 <option value="pending">Pending</option>
                 <option value="approved">Approved</option>
                 <option value="refused">Refused</option>
@@ -36,7 +36,7 @@
                         </div>
                     </div>
                     <div class="testimonial-admin-card__stars">
-                        <span *ngFor="let s of getStars(t.stars)">★</span>
+                        <span *ngFor="let s of getStars(t.stars)"><span class="material-icons" style="font-size:inherit;vertical-align:middle;line-height:1;">star</span></span>
                     </div>
                 </div>
 
@@ -51,18 +51,18 @@
                     <div class="admin-table__actions" *ngIf="t.status === 'pending'">
                         <button class="admin-btn admin-btn--success admin-btn--sm"
                             (click)="onUpdateStatus(t._id, 'approved')">
-                            ✓ Approve
+                            <span class="material-icons" style="font-size:inherit;vertical-align:middle;">check</span> Approve
                         </button>
                         <button class="admin-btn admin-btn--danger admin-btn--sm"
                             (click)="onUpdateStatus(t._id, 'refused')">
-                            ✗ Refuse
+                            <span class="material-icons" style="font-size:inherit;vertical-align:middle;">close</span> Refuse
                         </button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <app-empty-state *ngIf="!loading && testimonials.length === 0" icon="⭐" title="No testimonials found">
+        <app-empty-state *ngIf="!loading && testimonials.length === 0" icon="star" title="No testimonials found">
         </app-empty-state>
 
         <app-pagination *ngIf="!loading && (pagination.totalPages || 0) > 1" [currentPage]="pagination.page || 1"

@@ -9,7 +9,7 @@
 }
 
 .ra-avg {
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 14px;
   padding: 24px;
@@ -46,7 +46,7 @@
 
 .ra-breakdown {
   flex: 1;
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 14px;
   padding: 24px;

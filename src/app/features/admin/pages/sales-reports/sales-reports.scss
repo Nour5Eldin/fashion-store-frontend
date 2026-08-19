@@ -1,5 +1,5 @@
 .sr-filter {
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 14px;
   padding: 20px 24px;
@@ -32,7 +32,7 @@
     border-radius: 8px;
     font-size: 14px;
     outline: none;
-    background: #fff;
+    background: var(--color-canvas);
 
     &:focus {
       border-color: #1e3a8a;
@@ -55,7 +55,7 @@
 }
 
 .sr-table-wrap {
-  background: #fff;
+  background: var(--color-canvas);
   border: 0.5px solid #e5e7eb;
   border-radius: 14px;
   padding: 24px;

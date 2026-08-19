@@ -1,6 +1,6 @@
 // Brand Color Tokens
 $color-text-main: #000000;
-$color-text-muted: #555555;
+$color-text-muted: var(--color-ink-light);
 $color-navy: #193485;
 $color-error: #dc2626;
 
@@ -8,7 +8,7 @@ $color-error: #dc2626;
   position: relative;
   min-height: 100vh;
   width: 100%;
-  background-color: #ffffff;
+  background-color: var(--color-canvas);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   display: flex;
@@ -132,7 +132,7 @@ $color-error: #dc2626;
     border-radius: 6px;
     font-size: 14px;
     color: #1a1b21;
-    background: #fff;
+    background: var(--color-canvas);
     outline: none;
     transition: border-color 0.15s;
     box-sizing: border-box;
@@ -195,7 +195,7 @@ $color-error: #dc2626;
 
   &__label {
     font-size: 13px;
-    color: #333333;
+    color: var(--color-tertiary);
   }
 }
 
@@ -203,7 +203,7 @@ $color-error: #dc2626;
 .aura-btn-primary {
   width: 100%;
   background-color: $color-navy;
-  color: #ffffff;
+  color: var(--color-canvas);
   border: none;
   padding: 16px;
   font-size: 13px;
@@ -258,7 +258,7 @@ $color-error: #dc2626;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background-color: #ffffff;
+  background-color: var(--color-canvas);
   border: 0.5px solid #cccccc;
   padding: 14px;
   border-radius: 3px;
